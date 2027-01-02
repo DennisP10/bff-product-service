@@ -7,6 +7,7 @@ import ec.cat.bff_product_service.product.domain.ProductId;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 class FakeBusinessService implements BusinessProductService {
 
@@ -23,6 +24,18 @@ class FakeBusinessService implements BusinessProductService {
     public void delete(ProductId id) throws BusinessServiceUnavailableException {
         failIfDown();
         saved.remove(id);
+    }
+
+    @Override
+    public void update(Product product) throws BusinessServiceUnavailableException {
+        failIfDown();
+        saved.put(product.id(), product);
+    }
+
+    @Override
+    public Optional<Product> find(ProductId id) throws BusinessServiceUnavailableException {
+        failIfDown();
+        return Optional.ofNullable(saved.get(id));
     }
 
     private void failIfDown() throws BusinessServiceUnavailableException {
